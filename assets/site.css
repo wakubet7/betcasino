@@ -1,4 +1,4 @@
-/* TipsBora — mitindo ya pamoja (kurasa za makala, orodha ya makala, kadi) */
+/* Bet Casino — mitindo ya pamoja (kurasa za makala, orodha ya makala, kadi) */
 :root{color-scheme:light dark;--bg:light-dark(#f4f7f2,#07140d);--card:light-dark(#fff,#0f2418);--ink:light-dark(#0b1a11,#eef5ef);--mute:light-dark(#4d5f53,#9db3a3);--line:light-dark(#dbe5dc,#1f3a2a);--pitch:#0b3b22;--deep:#062314;--y:#ffd21f;--yd:#e6b800;--win:#16a34a;--loss:#dc2626}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -12,7 +12,7 @@ a{color:inherit}.wrap{max-width:1240px;margin:0 auto}.band{padding:clamp(24px,3.
 /* menyu */
 .top{position:sticky;top:0;z-index:20;background:var(--deep);color:#fff;border-bottom:1px solid #ffffff1a}
 .top .wrap{display:flex;align-items:center;gap:18px;padding:10px max(5vw,16px);max-width:none}
-.logo{font:700 24px Oswald,sans-serif;text-decoration:none;display:flex;align-items:center;gap:8px;color:#fff}.logo b{color:var(--y)}
+.logo{font:700 24px Oswald,sans-serif;text-decoration:none;display:flex;align-items:center;gap:8px;color:#fff}.logo b{color:var(--y)}.logo span{white-space:nowrap}@media(max-width:400px){.logo{font-size:21px}}
 .nav{display:flex;gap:4px;overflow-x:auto;flex:1;scrollbar-width:none}.nav a{flex:none;padding:8px 12px;border-radius:8px;text-decoration:none;font-weight:600;font-size:15px;color:#d6e6da}.nav a:hover,.nav a[aria-current]{background:#ffffff14;color:#fff}
 .top .btn{min-height:40px;padding:0 16px;flex:none}
 @media(max-width:760px){.nav{display:none}.top .wrap{justify-content:space-between}}

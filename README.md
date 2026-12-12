@@ -1,4 +1,4 @@
-# TipsBora
+# Bet Casino
 
 Tovuti ya Kiswahili ya utabiri wa mechi za mpira, matokeo ya tips zilizopita, makala za betting na casino, na kikokotoo cha mkeka. Ni tovuti ya affiliate ya PMBet (promo code **A21**).
 
