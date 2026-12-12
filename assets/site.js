@@ -10,6 +10,14 @@ window.SITE = {
 {
   const { JOIN, CODE, SOCIAL, APP } = window.SITE;
   document.querySelectorAll('.js-app').forEach(a => a.href = APP);
+  const top = document.querySelector('.top'), mb = document.querySelector('.mbtn');
+  if (top && mb) {
+    const setOpen = o => { top.classList.toggle('open', o); mb.setAttribute('aria-expanded', o); mb.setAttribute('aria-label', o ? 'Funga menyu' : 'Fungua menyu'); };
+    mb.addEventListener('click', () => setOpen(!top.classList.contains('open')));
+    top.querySelectorAll('.nav a').forEach(a => a.addEventListener('click', () => setOpen(false)));
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') setOpen(false); });
+    document.addEventListener('click', e => { if (!top.contains(e.target)) setOpen(false); });
+  }
   const thm = document.getElementById('thm');
   if (thm) thm.addEventListener('click', () => {
     const t = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
