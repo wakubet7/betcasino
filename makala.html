@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+<meta charset="utf-8"><script>try{document.documentElement.dataset.theme=localStorage.getItem("tb-theme")||"light"}catch(e){document.documentElement.dataset.theme="light"}</script><meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<title>Makala za Betting na Casino | TipsBora</title>
+<meta name="description" content="Makala za Kiswahili kuhusu kubeti mpira, odds, mikeka, bajeti na michezo ya casino.">
+<link rel="stylesheet" href="assets/site.css">
+<style>.lhead{background:radial-gradient(120% 120% at 85% 0%,#145c35,var(--pitch) 50%,var(--deep));color:#fff}.lhead h1{font-size:clamp(34px,5vw,56px)}.lhead p{color:#cfe3d5;max-width:60ch;font-size:18px;margin:0}
+.bar{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:22px}.bar input{flex:1 1 260px;min-height:46px;font-size:16px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink)}</style>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="logo" href="index.html"><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="13" fill="#fff"/><path d="M14 7l5 3.6-1.9 5.9h-6.2L9 10.6z" fill="#111"/><path d="M14 1v6M27 11l-8 -.4M22 25l-4.9-8.5M6 25l4.9-8.5M1 11l8-.4" stroke="#111" stroke-width="1.6"/></svg>Tips<b>Bora</b></a><nav class="nav" aria-label="Menyu kuu"><a href="index.html#utabiri">Utabiri</a><a href="index.html#kikokotoo">Kikokotoo</a><a href="index.html#matokeo">Matokeo</a><a href="index.html#pmbet">PMBet</a><a href="makala.html" aria-current="page">Makala</a></nav><button type="button" class="thm" id="thm" aria-label="Badili muonekano (light/dark)" title="Light / Dark"><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z" fill="currentColor"/></svg></button><a class="btn js-join" href="#" target="_blank" rel="noopener sponsored">Jiunge PMBet</a></div></header>
+<header class="band lhead"><div class="wrap"><h1>Makala za Betting na Casino</h1><p>Jifunze kusoma odds, kutengeneza mkeka wa akili, kupanga bajeti na kuelewa michezo ya casino.</p></div></header>
+<main class="band"><div class="wrap">
+  <div class="bar"><input id="q" type="search" placeholder="Tafuta makala…" aria-label="Tafuta makala"><div class="tabs" id="cats" role="tablist"></div></div>
+  <div id="feat"></div>
+  <div class="agrid" id="list"></div>
+</div></main>
+<section class="band rg"><div class="wrap"><b class="age2">18+</b><p><b>Beti kwa uwajibikaji.</b> Kubeti ni burudani, si njia ya kupata kipato. Weka kikomo cha pesa na muda, usikope pesa kubeti, na usifukuze hasara.</p></div></section>
+<footer class="band"><div class="wrap">
+  <div><a class="logo" href="index.html">Tips<b>Bora</b></a><p>Utabiri wa mpira, matokeo ya wazi na makala za betting na casino kwa Kiswahili.</p><a class="btn js-join" href="#" target="_blank" rel="noopener sponsored">Jiunge PMBet – <span class="js-code">A21</span></a></div>
+  <div><h3>Kurasa</h3><a href="index.html#utabiri">Utabiri wa leo</a><a href="index.html#matokeo">Matokeo yaliyopita</a><a href="makala.html">Makala zote</a><a href="index.html#kikokotoo">Kikokotoo cha mkeka</a></div>
+  <div><h3>Tufuate</h3><a href="#" data-social="wa">WhatsApp</a><a href="#" data-social="tg">Telegram</a><a href="#" data-social="ig">Instagram</a><a href="#" data-social="fb">Facebook</a></div>
+  <p class="legal">Tovuti hii ina viungo vya affiliate vya PMBet; tunapata kamisheni ukijiunga kupitia viungo hivyo. TipsBora si tovuti rasmi ya PMBet. Michezo ya kubahatisha ni kwa watu wenye miaka 18+ pekee. © <span class="js-yr"></span> TipsBora.</p>
+</div></footer>
+<script src="assets/articles.js"></script>
+<script src="assets/site.js"></script>
+<script>
+{
+  const $=s=>document.querySelector(s), cats=['Zote','Betting','Casino'];
+  let cat='Zote';
+  function draw(){const q=$('#q').value.trim().toLowerCase();
+    $('#cats').innerHTML=cats.map(c=>`<button class="tab" role="tab" aria-selected="${c===cat}" data-c="${c}">${c}</button>`).join('');
+    const l=ARTICLES.filter(a=>(cat==='Zote'||a.cat===cat)&&(!q||(a.title+' '+a.ex).toLowerCase().includes(q)));
+    const showFeat=!q&&l.length>3;
+    $('#feat').innerHTML=showFeat?TB.feat(l[0]):'';
+    $('#list').innerHTML=(showFeat?l.slice(1):l).map(a=>TB.card(a)).join('')||'<div class="empty">Hakuna makala inayolingana na utafutaji wako.</div>';}
+  $('#cats').addEventListener('click',e=>{const b=e.target.closest('.tab');if(b){cat=b.dataset.c;draw()}});
+  $('#q').addEventListener('input',draw);draw();
+}
+</script>
+</body>
+</html>

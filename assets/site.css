@@ -1,0 +1,70 @@
+/* TipsBora — mitindo ya pamoja (kurasa za makala, orodha ya makala, kadi) */
+:root{color-scheme:light dark;--bg:light-dark(#f4f7f2,#07140d);--card:light-dark(#fff,#0f2418);--ink:light-dark(#0b1a11,#eef5ef);--mute:light-dark(#4d5f53,#9db3a3);--line:light-dark(#dbe5dc,#1f3a2a);--pitch:#0b3b22;--deep:#062314;--y:#ffd21f;--yd:#e6b800;--win:#16a34a;--loss:#dc2626}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Oswald,Impact,sans-serif;line-height:1.1;margin:0 0 .4em;text-wrap:balance;font-weight:700}
+a{color:inherit}.wrap{max-width:1240px;margin:0 auto}.band{padding:clamp(24px,3.2vw,46px) max(5vw,16px)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 22px;border-radius:999px;background:var(--y);color:#111;font-weight:800;text-decoration:none;border:0;cursor:pointer;font-size:16px}.btn:hover{background:var(--yd)}.btn.ghost{background:transparent;color:inherit;box-shadow:inset 0 0 0 2px currentColor}
+:focus-visible{outline:3px solid var(--y);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* menyu */
+.top{position:sticky;top:0;z-index:20;background:var(--deep);color:#fff;border-bottom:1px solid #ffffff1a}
+.top .wrap{display:flex;align-items:center;gap:18px;padding:10px max(5vw,16px);max-width:none}
+.logo{font:700 24px Oswald,sans-serif;text-decoration:none;display:flex;align-items:center;gap:8px;color:#fff}.logo b{color:var(--y)}
+.nav{display:flex;gap:4px;overflow-x:auto;flex:1;scrollbar-width:none}.nav a{flex:none;padding:8px 12px;border-radius:8px;text-decoration:none;font-weight:600;font-size:15px;color:#d6e6da}.nav a:hover,.nav a[aria-current]{background:#ffffff14;color:#fff}
+.top .btn{min-height:40px;padding:0 16px;flex:none}
+@media(max-width:760px){.nav{display:none}.top .wrap{justify-content:space-between}}
+
+/* kadi za makala (picha 16:9) */
+.ph{position:relative;margin:0;aspect-ratio:16/9;overflow:hidden;background:var(--pitch)}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s ease}
+.chip{position:absolute;left:14px;top:14px;font-size:12px;font-weight:800;padding:4px 12px;border-radius:999px;background:var(--y);color:#111}.chip.Casino{background:#fff;color:#8a1c2b}
+.acard,.afeat{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;text-decoration:none;color:inherit;transition:box-shadow .25s,transform .25s}
+.acard:hover,.afeat:hover{box-shadow:0 16px 40px #0003;transform:translateY(-3px)}.acard:hover img,.afeat:hover img{transform:scale(1.05)}
+.ab{padding:16px 18px 20px;display:flex;flex-direction:column;gap:6px;flex:1}.ab small{color:var(--mute);font-size:13px}
+.acard h3{font-size:21px;margin:0}.ab p{margin:0;color:var(--mute);font-size:15px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.more{margin-top:auto;padding-top:6px;font-weight:800;color:var(--pitch)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .more{color:var(--y)}}:root[data-theme=dark] .more{color:var(--y)}
+.afeat{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);margin-bottom:22px}
+.afeat .ab{justify-content:center;padding:clamp(20px,3vw,40px);gap:12px}.afeat h3{font-size:clamp(26px,3vw,36px);margin:0}.afeat .btn{align-self:flex-start;margin-top:6px}
+@media(max-width:820px){.afeat{grid-template-columns:minmax(0,1fr)}}
+.agrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+@media(max-width:960px){.agrid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){.agrid{grid-template-columns:minmax(0,1fr)}}
+.tabs{display:flex;gap:8px;flex-wrap:wrap}.tab{min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-weight:700;cursor:pointer;font-size:15px}.tab[aria-selected=true]{background:var(--pitch);color:#fff;border-color:var(--pitch)}
+.empty{padding:28px;border:2px dashed var(--line);border-radius:16px;color:var(--mute);text-align:center;grid-column:1/-1}
+
+/* ukurasa wa makala */
+.ahead{background:radial-gradient(120% 120% at 85% 0%,#145c35,var(--pitch) 50%,var(--deep));color:#fff;padding:clamp(28px,4vw,56px) max(5vw,16px) clamp(120px,14vw,190px)}
+.ahead.Casino{background:radial-gradient(120% 120% at 85% 0%,#8a1c2b,#4a1019 50%,#24070c)}
+.ahead .wrap{max-width:900px}.crumb{font-size:14px;color:#cfe3d5;display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}.crumb a{text-decoration:none}.crumb a:hover{color:var(--y)}
+.ahead h1{font-size:clamp(32px,5vw,54px)}.ahead .lede{font-size:19px;color:#e2efe5;max-width:62ch;margin:0 0 16px}.ahead .meta{font-size:14px;color:#cfe3d5}
+.ahead .chip{position:static;display:inline-block;margin-bottom:12px}
+.cover{max-width:1000px;margin:calc(-1 * clamp(96px,12vw,160px)) auto 0;padding:0 max(5vw,16px)}.cover .ph{border-radius:20px;box-shadow:0 30px 60px #0005}
+.alay{max-width:1000px;margin:0 auto;padding:clamp(28px,4vw,48px) max(5vw,16px);display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:40px;align-items:start}
+.prose{font-size:18px;line-height:1.75}.prose h2{font-size:28px;margin:1.4em 0 .4em}.prose p{margin:0 0 1em}.prose li{margin-bottom:.5em}.prose a{color:var(--pitch);font-weight:700}
+.box{background:light-dark(#fff8d6,#2a2608);border-left:4px solid var(--y);padding:14px 18px;border-radius:10px;margin:22px 0;font-size:17px}
+.side{position:sticky;top:84px;display:grid;gap:14px}
+.pcard{background:var(--deep);color:#fff;border-radius:18px;padding:20px;text-align:center}.pcard small{color:#cfe3d5}.pcard strong{display:block;font:700 40px Oswald,sans-serif;color:var(--y);letter-spacing:.06em;margin:2px 0 10px}
+.pcard .btn{width:100%}.pcard button.js-copy{width:100%;min-height:44px;margin-top:8px;border-radius:999px;border:1px solid #ffffff55;background:transparent;color:#fff;font-weight:700;cursor:pointer}
+.share{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px}.share b{display:block;margin-bottom:10px;font-size:14px}.share div{display:flex;gap:8px;flex-wrap:wrap}
+.share a,.share button{flex:1 1 auto;min-height:44px;display:inline-flex;align-items:center;justify-content:center;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-weight:700;font-size:14px;text-decoration:none;cursor:pointer}
+.endcta{background:var(--pitch);color:#fff;border-radius:18px;padding:22px;margin-top:28px;display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap}.endcta p{margin:0;font-size:17px}
+@media(max-width:900px){.alay{grid-template-columns:minmax(0,1fr)}.side{position:static}}
+
+.rg{background:var(--bg)}.rg .wrap{display:flex;gap:20px;align-items:center;flex-wrap:nowrap;background:var(--y);color:#111;border-radius:24px;padding:clamp(20px,3vw,36px) clamp(20px,4vw,44px);box-shadow:0 14px 34px #0002}.rg b.age2{font:700 44px Oswald,sans-serif;border:4px solid #111;border-radius:50%;width:84px;height:84px;display:grid;place-items:center;flex:none}.rg p{margin:0;max-width:70ch}@media(max-width:600px){.rg .wrap{gap:14px;padding:18px}.rg b.age2{width:58px;height:58px;font-size:26px;border-width:3px}.rg p{font-size:15px}}
+footer{background:var(--deep);color:#b9d2c0;font-size:14px}footer .wrap{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:24px}footer h3{color:#fff;font-size:18px}footer a{display:block;text-decoration:none;padding:4px 0}footer a:hover{color:var(--y)}.legal{border-top:1px solid #ffffff1a;margin-top:24px;padding-top:16px;grid-column:1/-1}
+@media(max-width:700px){footer .wrap{grid-template-columns:minmax(0,1fr)}}
+
+/* kitufe cha light/dark */
+.thm{flex:none;width:42px;height:42px;border-radius:50%;border:1px solid #ffffff33;background:#ffffff12;color:var(--y);display:grid;place-items:center;cursor:pointer}.thm:hover{background:#ffffff24}.thm svg{width:20px;height:20px;grid-area:1/1}
+.thm .moon{display:none}:root[data-theme=dark] .thm .sun{display:none}:root[data-theme=dark] .thm .moon{display:block}
+@media(max-width:760px){.top .wrap{gap:10px}.top .logo{margin-right:auto}.thm{width:32px;height:32px}.thm svg{width:15px;height:15px}}
+
+/* majedwali ndani ya makala */
+.tw{overflow-x:auto;margin:18px 0 22px;border:1px solid var(--line);border-radius:14px}
+.prose table{width:100%;border-collapse:collapse;font-size:15px;line-height:1.45;background:var(--card)}
+.prose th,.prose td{padding:10px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+.prose th{font-size:13px;color:var(--mute);background:light-dark(#f1f6f1,#0c1f14)}.prose tr:last-child td{border-bottom:0}
+.prose ol,.prose ul{padding-left:1.3em}

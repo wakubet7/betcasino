@@ -1,0 +1,44 @@
+/* MIPANGILIO YA TOVUTI NZIMA — BADILISHA HAPA */
+window.SITE = {
+  JOIN: 'https://pmbet.co.tz/en/auth/signup/A21',
+  CODE: 'A21',
+  APP: 'https://assets-inter.energaming.services/apk/pmapp.apk?v=2',   // link ya kupakua app ya PMBet (Android)
+  SOCIAL: { wa: '#', tg: '#', ig: '#', fb: '#' }   // weka viungo vya mitandao yako; '#' = kimefichwa
+};
+
+/* --- usibadilishe chini ya mstari huu --- */
+{
+  const { JOIN, CODE, SOCIAL, APP } = window.SITE;
+  document.querySelectorAll('.js-app').forEach(a => a.href = APP);
+  const thm = document.getElementById('thm');
+  if (thm) thm.addEventListener('click', () => {
+    const t = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+    document.documentElement.dataset.theme = t;
+    try { localStorage.setItem('tb-theme', t); } catch (e) {}
+  });
+  document.querySelectorAll('.js-join').forEach(a => a.href = JOIN);
+  document.querySelectorAll('.js-code').forEach(e => e.textContent = CODE);
+  document.querySelectorAll('.js-yr').forEach(e => e.textContent = new Date().getFullYear());
+  for (const k in SOCIAL) document.querySelectorAll('[data-social=' + k + ']').forEach(a => {
+    if (SOCIAL[k] === '#') a.remove(); else { a.href = SOCIAL[k]; a.target = '_blank'; a.rel = 'noopener'; }
+  });
+  document.querySelectorAll('[data-social]').length || document.querySelectorAll('footer h3').forEach(h => { if (h.textContent === 'Tufuate') h.parentElement.remove(); });
+  document.querySelectorAll('.js-copy').forEach(b => b.addEventListener('click', async () => {
+    const t = b.dataset.copy === 'link' ? location.href : CODE, old = b.textContent;
+    try { await navigator.clipboard.writeText(t); b.textContent = 'Imenakiliwa ✓'; }
+    catch { b.textContent = t === CODE ? 'Code: ' + CODE : 'Nakili kwenye address bar'; }
+    setTimeout(() => b.textContent = old, 2200);
+  }));
+  /* ukurasa wa makala: viungo vya kushare na makala zinazohusiana */
+  const id = document.body.dataset.article;
+  if (id && window.ARTICLES) {
+    const here = location.href.split('#')[0], me = ARTICLES.find(a => a.id === id);
+    document.querySelectorAll('[data-share]').forEach(a => {
+      const t = encodeURIComponent((me ? me.title + ' — ' : '') + here), u = encodeURIComponent(here);
+      a.href = { wa: 'https://wa.me/?text=' + t, fb: 'https://www.facebook.com/sharer/sharer.php?u=' + u, x: 'https://twitter.com/intent/tweet?text=' + t }[a.dataset.share];
+    });
+    const rel = ARTICLES.filter(a => a.id !== id).sort((a, b) => (b.cat === me?.cat) - (a.cat === me?.cat)).slice(0, 3);
+    const box = document.getElementById('related');
+    if (box) box.innerHTML = rel.map(a => TB.card(a, '../')).join('');
+  }
+}
