@@ -72,7 +72,8 @@ html{scroll-padding-top:72px;scroll-behavior:smooth}
 @keyframes bob{50%{transform:rotate(-3deg) translateY(-8px)}}
 .age{position:absolute;left:4%;top:6%;background:#000a;border:1px solid #fff4;border-radius:999px;padding:4px 12px;font-size:13px;font-weight:700}
 @media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.scene{max-width:560px}}
-@media(max-width:600px){.scene{aspect-ratio:auto;padding:min(56vw,210px) 0 12px}.ticket{position:relative;right:auto;bottom:auto;width:92%;margin:0 auto}}
+.mkbtn{display:none}
+@media(max-width:600px){.scene{aspect-ratio:auto;padding:min(56vw,210px) 0 12px}.ticket{position:relative;right:auto;bottom:auto;width:92%;margin:0 auto}.mkbtn{display:flex;position:relative;width:92%;margin:16px auto 0;min-height:50px;font-size:17px;box-shadow:0 10px 24px #0006}}
 </style>
 <section class="hero band"><div class="wrap">
   <div>
@@ -112,6 +113,7 @@ html{scroll-padding-top:72px;scroll-behavior:smooth}
     </svg>
     <span class="age">18+ Beti kwa uwajibikaji</span>
     <div class="ticket" id="heroTicket"></div>
+    <a class="btn mkbtn" href="#utabiri">Angalia mikeka hapa <span aria-hidden="true">↓</span></a>
   </div>
 </div></section>
 
