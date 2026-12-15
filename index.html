@@ -435,7 +435,8 @@ const days=[...new Set(upcoming.map(t=>t.date))];
 let day=days.includes(today)?today:days[0],showAll=false;const LIMIT=6;
 const dayName=d=>{const t=new Date(d0);t.setDate(t.getDate()+1);const tm=`${t.getFullYear()}-${pad(t.getMonth()+1)}-${pad(t.getDate())}`;return d===today?'Leo':d===tm?'Kesho':nice(d)};
 function drawTips(){
-  $('#dayTabs').innerHTML=days.map(d=>`<button class="tab" role="tab" aria-selected="${d===day}" data-d="${esc(d)}">${esc(dayName(d))}</button>`).join('');
+  const MF=['Januari','Februari','Machi','Aprili','Mei','Juni','Julai','Agosti','Septemba','Oktoba','Novemba','Desemba'];const tabLbl=d=>{const [,m,dd]=d.split('-').map(Number),n=dayName(d),full=`${dd} ${MF[m-1]}`;return n==='Leo'||n==='Kesho'?`${n} · ${full}`:full};
+  $('#dayTabs').innerHTML=days.map(d=>`<button class="tab" role="tab" aria-selected="${d===day}" data-d="${esc(d)}">${esc(tabLbl(d))}</button>`).join('');
   const all=upcoming.filter(t=>t.date===day),list=showAll?all:all.slice(0,LIMIT);
   const mb=$('#moreTips');mb.hidden=all.length<=LIMIT;mb.textContent=showAll?'Onyesha chache ↑':`Onyesha zaidi (${all.length-LIMIT}) ↓`;mb.setAttribute('aria-expanded',showAll);
   $('#tipList').innerHTML=list.length?list.map(t=>`<article class="tip"><div class="lg"><span>${esc(t.league)}</span><span>${esc(t.time)}</span></div>
