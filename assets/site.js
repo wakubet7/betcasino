@@ -18,6 +18,19 @@ window.SITE = {
     document.addEventListener('keydown', e => { if (e.key === 'Escape') setOpen(false); });
     document.addEventListener('click', e => { if (!top.contains(e.target)) setOpen(false); });
   }
+  /* Google Analytics: matukio muhimu (kujiunga PMBet, kupakua app, kunakili promo code) */
+  const track = (name, params) => { try { if (typeof gtag === 'function') gtag('event', name, params); } catch (e) {} };
+  window.tbTrack = track;
+  document.addEventListener('click', e => {
+    const a = e.target.closest('a[href]');
+    if (a) {
+      const where = a.closest('.hero') ? 'hero' : a.closest('header.top') ? 'menu' : a.closest('footer') ? 'footer' : (a.closest('[id]')?.id || 'page');
+      if (/pmbet\.co\.tz/.test(a.href)) track('join_click', { link_text: a.textContent.trim().slice(0, 60), placement: where, page_path: location.pathname });
+      else if (/\.apk/.test(a.href)) track('app_download', { placement: where });
+    }
+    const c = e.target.closest('#copyBtn,.js-copy');
+    if (c && c.dataset.copy !== 'link') track('promo_copy', { placement: c.id || 'sidebar', page_path: location.pathname });
+  }, true);
   const thm = document.getElementById('thm');
   if (thm) thm.addEventListener('click', () => {
     const t = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
