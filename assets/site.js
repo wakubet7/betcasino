@@ -65,16 +65,20 @@ window.SITE = {
 }
 
 /* ===== MAPAMBO YA SIKUKUU (yanajiwasha na kujizima yenyewe kwa tarehe, saa za Tanzania) =====
-   Krismasi: 15 – 26 Desemba  ·  Mwaka Mpya: 27 Desemba – 3 Januari (yanaondoka 4 Januari)
-   Kujaribu: ongeza ?season=xmas au ?season=ny au ?season=off mwishoni mwa link */
+   Krismasi: 15 – 26 Desemba
+   Mwaka Mpya: 27 – 31 Desemba "unakaribia" + saa ya kuhesabu; kuanzia 1 Januari saa 6 usiku "Heri ya Mwaka Mpya" + fataki; yanaondoka 4 Januari
+   Kujaribu: ?season=xmas, ?season=ny (kabla ya mwaka mpya), ?season=nynew (baada), ?season=off */
 {
   const now = new Date(Date.now() + 3 * 3600e3);              // saa za Afrika Mashariki (UTC+3)
   const m = now.getUTCMonth() + 1, d = now.getUTCDate(), y = now.getUTCFullYear();
   let season = (m === 12 && d >= 15 && d <= 26) ? 'xmas' : ((m === 12 && d >= 27) || (m === 1 && d <= 3)) ? 'ny' : '';
   const q = new URLSearchParams(location.search).get('season');
-  if (q) season = q === 'off' ? '' : q;
+  if (q) season = q === 'off' ? '' : q === 'nynew' ? 'ny' : q;
   if (season === 'xmas' || season === 'ny') {
     const X = season === 'xmas', NY = m === 12 ? y + 1 : y, { JOIN, CODE } = window.SITE;
+    const target = Date.UTC(NY, 0, 1) - 3 * 3600e3;          // 1 Januari saa 6:00 usiku (EAT)
+    let arrived = q === 'nynew' ? true : q === 'ny' ? false : Date.now() >= target;
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
     const css = document.createElement('style');
     css.textContent = `
 .sz-bar{position:relative;z-index:21;color:#fff;font:600 14px/1.35 Inter,system-ui,sans-serif;text-align:center;padding:9px 44px;display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;overflow:hidden}
@@ -106,67 +110,92 @@ window.SITE = {
     document.head.appendChild(css);
     document.documentElement.classList.add(X ? 'sz-xmas' : 'sz-ny');
     const top = document.querySelector('header.top');
-    /* utepe wa juu */
-    let closed = false; try { closed = sessionStorage.getItem('sz-closed-' + season) === '1'; } catch (e) {}
-    if (top && !closed) {
-      const bar = document.createElement('div'); bar.className = 'sz-bar'; bar.setAttribute('role', 'note');
-      bar.innerHTML = X
-        ? `<span>🎄 <b>Heri ya Krismasi!</b> <span class="sz-l">Sherehekea sikukuu na PMBet. </span>Jiunge kwa code <b>${CODE}</b> 🎁</span><a href="${JOIN}" target="_blank" rel="noopener sponsored">Jiunge Sasa</a>`
-        : `<span>🎆 <b>Heri ya Mwaka Mpya ${NY}!</b> <span class="sz-cd"></span><span class="sz-l"> Anza mwaka na code <b>${CODE}</b> 🥂</span></span><a href="${JOIN}" target="_blank" rel="noopener sponsored">Jiunge Sasa</a>`;
+    const msg = () => X
+      ? `<span>🎄 <b>Heri ya Krismasi!</b> <span class="sz-l">Sherehekea sikukuu na PMBet. </span>Jiunge kwa code <b>${CODE}</b> 🎁</span>`
+      : arrived
+        ? `<span>🎆 <b>Heri ya Mwaka Mpya ${NY}!</b><span class="sz-l"> Anza mwaka na ushindi, jiunge kwa code <b>${CODE}</b> 🥂</span></span>`
+        : `<span>⏳ <b>Mwaka Mpya ${NY} Unakaribia!</b> <span class="sz-cd"></span><span class="sz-l"> Jiandae na code <b>${CODE}</b></span></span>`;
+    const key = () => 'sz-closed-' + (X ? 'xmas' : arrived ? 'ny-heri' : 'ny-karibu');
+    let bar = null;
+    const renderBar = () => {
+      let closed = false; try { closed = sessionStorage.getItem(key()) === '1'; } catch (e) {}
+      if (!top) return;
+      if (closed) { if (bar) bar.remove(); bar = null; return; }
+      if (!bar) { bar = document.createElement('div'); bar.className = 'sz-bar'; bar.setAttribute('role', 'note'); top.before(bar); }
+      bar.innerHTML = msg() + `<a href="${JOIN}" target="_blank" rel="noopener sponsored">Jiunge Sasa</a>`;
       const x = document.createElement('button'); x.className = 'sz-x'; x.type = 'button'; x.setAttribute('aria-label', 'Funga'); x.textContent = '×';
-      x.onclick = () => { bar.remove(); try { sessionStorage.setItem('sz-closed-' + season, '1'); } catch (e) {} };
-      bar.appendChild(x); top.before(bar);
-      const cd = bar.querySelector('.sz-cd');
-      if (cd) {
-        const target = Date.UTC(NY, 0, 1) - 3 * 3600e3;     // 1 Januari saa 6:00 usiku (EAT)
-        const tick = () => {
-          const s = Math.floor((target - Date.now()) / 1000);
-          if (s <= 0) { cd.textContent = '🎉 Karibu ' + NY; return; }
-          const dd = Math.floor(s / 86400), hh = Math.floor(s % 86400 / 3600), mm = Math.floor(s % 3600 / 60), ss = s % 60;
-          cd.textContent = `Zimebaki ${dd ? 'siku ' + dd + ', ' : ''}${String(hh).padStart(2, '0')}:${String(mm).padStart(2, '0')}:${String(ss).padStart(2, '0')}`;
-          setTimeout(tick, 1000);
-        };
-        tick();
-      }
-    }
-    /* taa za mapambo chini ya menyu, na kofia ya Santa kwenye logo */
+      x.onclick = () => { bar.remove(); bar = null; try { sessionStorage.setItem(key(), '1'); } catch (e) {} };
+      bar.appendChild(x);
+    };
+    renderBar();
+    /* taa za mapambo chini ya menyu, na kofia ya Santa kwenye logo (Krismasi) */
     if (top) {
       const l = document.createElement('div'); l.className = 'sz-lights'; l.setAttribute('aria-hidden', 'true');
       l.innerHTML = '<i></i>'.repeat(X ? 28 : 36); top.appendChild(l);
       const logo = top.querySelector('.logo');
       if (logo && X) logo.insertAdjacentHTML('afterbegin', '<svg class="sz-hat" viewBox="0 0 40 32" aria-hidden="true"><path d="M5 25C9 10 19 3 31 6c-4 3-5 8-4 13z" fill="#d6142f"/><circle cx="32" cy="7" r="4.2" fill="#fff"/><rect x="2" y="22" width="28" height="8" rx="4" fill="#fff"/></svg>');
     }
-    /* jina la Kali za Leo */
-    const tag = () => { const kh = document.querySelector('#heroTicket .k'); if (kh && !kh.querySelector('.sz-tag')) kh.insertAdjacentHTML('beforeend', `<span class="sz-tag" aria-hidden="true">${X ? '🎄' : '🎆'}</span>`); };
+    /* alama kwenye Kali za Leo */
+    const tag = () => { const kh = document.querySelector('#heroTicket .k'); if (!kh) return; kh.querySelector('.sz-tag')?.remove(); kh.insertAdjacentHTML('beforeend', `<span class="sz-tag" aria-hidden="true">${X ? '🎄' : arrived ? '🎆' : '⏳'}</span>`); };
     document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded', tag) : tag();
-    /* theluji (Krismasi) au confetti (Mwaka Mpya) — nyepesi, haizuii kubofya */
-    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    /* canvas ya michoro (theluji au fataki), haizuii kubofya */
+    const canvas = () => {
       const cv = document.createElement('canvas'); cv.className = 'sz-fx'; cv.setAttribute('aria-hidden', 'true'); document.body.appendChild(cv);
-      const c = cv.getContext('2d'); let W, H, dpr;
-      const size = () => { dpr = Math.min(devicePixelRatio || 1, 2); W = innerWidth; H = innerHeight; cv.width = W * dpr; cv.height = H * dpr; c.setTransform(dpr, 0, 0, dpr, 0, 0); };
-      size(); addEventListener('resize', size);
-      const N = X ? (W < 600 ? 28 : 55) : (W < 600 ? 60 : 120), cols = ['#ffd21f', '#ff3b6b', '#2ee86b', '#38b6ff', '#ffffff', '#b46bff'];
-      const mk = first => X
-        ? { x: Math.random() * W, y: first ? Math.random() * H : -10, r: 1.2 + Math.random() * 2.6, v: .35 + Math.random() * .8, s: Math.random() * 6.28, a: .45 + Math.random() * .4 }
-        : { x: Math.random() * W, y: first ? -Math.random() * H : -10, w: 5 + Math.random() * 5, h: 3 + Math.random() * 4, v: 1.4 + Math.random() * 2, s: Math.random() * 6.28, rot: Math.random() * 6.28, vr: (Math.random() - .5) * .2, col: cols[Math.random() * cols.length | 0] };
-      const P = Array.from({ length: N }, () => mk(true)), t0 = performance.now();
-      let raf = 0;
-      const frame = t => {
-        c.clearRect(0, 0, W, H);
-        const conf = !X && t - t0 > 9000;                    // confetti inanyesha sekunde 9 tu, kisha inatulia
-        let alive = 0;
+      const c = cv.getContext('2d'), o = { cv, c, W: 0, H: 0 };
+      const size = () => { const r = Math.min(devicePixelRatio || 1, 2); o.W = innerWidth; o.H = innerHeight; cv.width = o.W * r; cv.height = o.H * r; c.setTransform(r, 0, 0, r, 0, 0); };
+      size(); addEventListener('resize', size); return o;
+    };
+    const loop = (o, step) => {
+      let raf = 0; const t0 = performance.now();
+      const f = t => { if (step(t - t0)) raf = requestAnimationFrame(f); else o.cv.remove(); };
+      raf = requestAnimationFrame(f);
+      document.addEventListener('visibilitychange', () => { if (document.hidden) cancelAnimationFrame(raf); else if (o.cv.isConnected) raf = requestAnimationFrame(f); });
+    };
+    const snow = () => {
+      const o = canvas(), { c } = o, N = o.W < 600 ? 28 : 55;
+      const mk = first => ({ x: Math.random() * o.W, y: first ? Math.random() * o.H : -10, r: 1.2 + Math.random() * 2.6, v: .35 + Math.random() * .8, s: Math.random() * 6.28, a: .45 + Math.random() * .4 });
+      const P = Array.from({ length: N }, () => mk(true));
+      loop(o, () => {
+        c.clearRect(0, 0, o.W, o.H); c.fillStyle = '#fff'; c.shadowColor = '#9cc9ff'; c.shadowBlur = 3;
         for (const p of P) {
-          p.y += p.v; p.s += .02; p.x += Math.sin(p.s) * (X ? .45 : .9);
-          if (p.y > H + 12) { if (X || !conf) Object.assign(p, mk(false)); else continue; }
-          alive++;
-          if (X) { c.globalAlpha = p.a; c.fillStyle = '#fff'; c.shadowColor = '#9cc9ff'; c.shadowBlur = 3; c.beginPath(); c.arc(p.x, p.y, p.r, 0, 6.283); c.fill(); }
-          else { p.rot += p.vr; c.save(); c.translate(p.x, p.y); c.rotate(p.rot); c.globalAlpha = .9; c.fillStyle = p.col; c.fillRect(-p.w / 2, -p.h / 2 * Math.abs(Math.cos(p.s * 3)), p.w, p.h * Math.abs(Math.cos(p.s * 3)) + .5); c.restore(); }
+          p.y += p.v; p.s += .02; p.x += Math.sin(p.s) * .45;
+          if (p.y > o.H + 12) Object.assign(p, mk(false));
+          c.globalAlpha = p.a; c.beginPath(); c.arc(p.x, p.y, p.r, 0, 6.283); c.fill();
         }
-        c.globalAlpha = 1; c.shadowBlur = 0;
-        if (alive) raf = requestAnimationFrame(frame); else cv.remove();
+        return true;
+      });
+    };
+    /* fataki: zinalipuka kwa sekunde 14 kila ukurasa unapofunguliwa, kisha zinatulia */
+    const fireworks = () => {
+      const o = canvas(), { c } = o, cols = ['#ffd21f', '#ff3b6b', '#2ee86b', '#38b6ff', '#ffffff', '#b46bff', '#ff9f1c'];
+      const R = [], S = []; let next = 0;
+      const launch = () => R.push({ x: o.W * (.15 + Math.random() * .7), y: o.H, vy: -(o.H * .011 + Math.random() * o.H * .004), ty: o.H * (.12 + Math.random() * .3), col: cols[Math.random() * cols.length | 0] });
+      const burst = r => { const n = o.W < 600 ? 40 : 70, sp = 2 + Math.random() * 2.5; for (let i = 0; i < n; i++) { const a = i / n * 6.283, v = sp * (.6 + Math.random() * .5); S.push({ x: r.x, y: r.y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, life: 1, col: Math.random() < .2 ? '#fff' : r.col }); } };
+      loop(o, t => {
+        c.globalCompositeOperation = 'destination-out'; c.fillStyle = 'rgba(0,0,0,.22)'; c.fillRect(0, 0, o.W, o.H);
+        c.globalCompositeOperation = 'lighter';
+        if (t < 14000 && t > next) { launch(); if (Math.random() < .4) launch(); next = t + 450 + Math.random() * 650; }
+        for (let i = R.length; i--;) { const r = R[i]; r.y += r.vy; c.fillStyle = r.col; c.globalAlpha = 1; c.fillRect(r.x - 1, r.y, 2, 7); if (r.y <= r.ty) { burst(r); R.splice(i, 1); } }
+        for (let i = S.length; i--;) { const p = S[i]; p.x += p.vx; p.y += p.vy; p.vy += .035; p.vx *= .985; p.vy *= .985; p.life -= .012;
+          if (p.life <= 0) { S.splice(i, 1); continue; } c.globalAlpha = p.life; c.fillStyle = p.col; c.beginPath(); c.arc(p.x, p.y, 1.8, 0, 6.283); c.fill(); }
+        c.globalAlpha = 1; c.globalCompositeOperation = 'source-over';
+        if (t >= 14000 && !R.length && !S.length) { c.clearRect(0, 0, o.W, o.H); return false; }
+        return true;
+      });
+    };
+    if (X) { if (!reduce) snow(); }
+    else if (arrived) { if (!reduce) fireworks(); }
+    else {
+      /* kabla ya mwaka mpya: saa ya kuhesabu; ikifika saa 6 usiku, ujumbe unabadilika na fataki zinaanza papo hapo */
+      const tick = () => {
+        const sec = Math.floor((target - Date.now()) / 1000);
+        if (sec <= 0) { arrived = true; renderBar(); tag(); if (!reduce) fireworks(); return; }
+        const dd = Math.floor(sec / 86400), hh = Math.floor(sec % 86400 / 3600), mm = Math.floor(sec % 3600 / 60), ss = sec % 60;
+        const cd = bar && bar.querySelector('.sz-cd');
+        if (cd) cd.textContent = `Zimebaki ${dd ? 'siku ' + dd + ', ' : ''}${String(hh).padStart(2, '0')}:${String(mm).padStart(2, '0')}:${String(ss).padStart(2, '0')}`;
+        setTimeout(tick, 1000);
       };
-      raf = requestAnimationFrame(frame);
-      document.addEventListener('visibilitychange', () => { if (document.hidden) cancelAnimationFrame(raf); else if (cv.isConnected) raf = requestAnimationFrame(frame); });
+      tick();
     }
   }
 }
