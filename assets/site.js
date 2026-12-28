@@ -66,7 +66,7 @@ window.SITE = {
 
 /* ===== MAPAMBO YA SIKUKUU (yanajiwasha na kujizima yenyewe kwa tarehe, saa za Tanzania) =====
    Krismasi: 15 – 26 Desemba
-   Mwaka Mpya: 27 – 31 Desemba "unakaribia" + saa ya kuhesabu; kuanzia 1 Januari saa 6 usiku "Heri ya Mwaka Mpya" + fataki; yanaondoka 4 Januari
+   Mwaka Mpya: 27 Des – 3 Jan confetti inadondoka; hadi 31 Des "unakaribia" + saa ya kuhesabu; kuanzia 1 Jan saa 6 usiku "Heri ya Mwaka Mpya" + fataki; yanaondoka 4 Jan
    Kujaribu: ?season=xmas, ?season=ny (kabla ya mwaka mpya), ?season=nynew (baada), ?season=off */
 {
   const now = new Date(Date.now() + 3 * 3600e3);              // saa za Afrika Mashariki (UTC+3)
@@ -165,6 +165,22 @@ window.SITE = {
         return true;
       });
     };
+    /* mapambo yanayodondoka (confetti ya dhahabu na rangi), yanaendelea muda wote wa msimu wa Mwaka Mpya */
+    const confetti = () => {
+      const o = canvas(), { c } = o, N = o.W < 600 ? 30 : 60, cols = ['#ffd21f', '#ffd21f', '#f5f5f5', '#ff3b6b', '#2ee86b', '#38b6ff', '#b46bff'];
+      const mk = first => ({ x: Math.random() * o.W, y: first ? Math.random() * o.H : -10, w: 4 + Math.random() * 5, h: 3 + Math.random() * 4, v: .6 + Math.random() * 1.1, s: Math.random() * 6.28, rot: Math.random() * 6.28, vr: (Math.random() - .5) * .12, col: cols[Math.random() * cols.length | 0] });
+      const P = Array.from({ length: N }, () => mk(true));
+      loop(o, () => {
+        c.clearRect(0, 0, o.W, o.H);
+        for (const p of P) {
+          p.y += p.v; p.s += .02; p.x += Math.sin(p.s) * .7; p.rot += p.vr;
+          if (p.y > o.H + 12) Object.assign(p, mk(false));
+          const k = Math.abs(Math.cos(p.s * 3));
+          c.save(); c.translate(p.x, p.y); c.rotate(p.rot); c.globalAlpha = .85; c.fillStyle = p.col; c.fillRect(-p.w / 2, -p.h * k / 2, p.w, p.h * k + .5); c.restore();
+        }
+        return true;
+      });
+    };
     /* fataki: zinalipuka kwa sekunde 14 kila ukurasa unapofunguliwa, kisha zinatulia */
     const fireworks = () => {
       const o = canvas(), { c } = o, cols = ['#ffd21f', '#ff3b6b', '#2ee86b', '#38b6ff', '#ffffff', '#b46bff', '#ff9f1c'];
@@ -184,8 +200,9 @@ window.SITE = {
       });
     };
     if (X) { if (!reduce) snow(); }
-    else if (arrived) { if (!reduce) fireworks(); }
+    else if (arrived) { if (!reduce) { confetti(); fireworks(); } }
     else {
+      if (!reduce) confetti();
       /* kabla ya mwaka mpya: saa ya kuhesabu; ikifika saa 6 usiku, ujumbe unabadilika na fataki zinaanza papo hapo */
       const tick = () => {
         const sec = Math.floor((target - Date.now()) / 1000);
